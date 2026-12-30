@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3f0e8">
+  <title>你的“少女野心”图鉴｜生命力与人生主场测试</title>
+  <style>
+    :root {
+      --paper: #fffefa;
+      --cream: #f3f0e8;
+      --sage: #788779;
+      --sage-deep: #526457;
+      --brown: #665348;
+      --peach: #e7c2ad;
+      --ink: #383b35;
+      --muted: #85867d;
+      --line: #e6e2d8;
+      --shadow: 0 22px 65px rgba(67,69,58,.10);
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      min-height: 100vh;
+      min-height: 100svh;
+      background:
+        radial-gradient(ellipse at 9% 9%, rgba(255,255,255,.82), transparent 30rem),
+        radial-gradient(ellipse at 94% 85%, rgba(197,201,183,.2), transparent 27rem),
+        var(--cream);
+    }
+    button { font: inherit; }
+    .page {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: max(20px, env(safe-area-inset-top)) 16px max(22px, env(safe-area-inset-bottom));
+    }
+    .app {
+      width: min(100%, 570px);
+      min-height: min(800px, calc(100svh - 40px));
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      padding: clamp(25px, 7vw, 46px);
+      border: 1px solid rgba(255,255,255,.9);
+      border-radius: 27px;
+      background: rgba(255,254,250,.95);
+      box-shadow: var(--shadow);
+      isolation: isolate;
+    }
+    .app::before, .app::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      border: 1px solid rgba(120,135,121,.15);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .app::before { width: 240px; height: 240px; top: -155px; right: -100px; }
+    .app::after { width: 170px; height: 170px; bottom: -115px; left: -100px; }
+    .masthead {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: .13em;
+    }
+    .brand { display: flex; align-items: center; gap: 9px; white-space: nowrap; }
+    .brand-mark { color: var(--sage); font-size: 17px; }
+    .edition { color: #a09b8f; font-size: 10px; letter-spacing: .08em; }
+    .screen { display: none; flex: 1; animation: appear .32s ease both; }
+    .screen.active { display: flex; flex-direction: column; }
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(7px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .home-content { margin: auto 0; padding: 46px 0 34px; }
+    .eyebrow {
+      margin: 0 0 16px;
+      color: var(--sage-deep);
+      font-size: 11px;
+      font-weight: 650;
+      letter-spacing: .18em;
+    }
+    h1, h2, p { overflow-wrap: anywhere; }
+    h1 {
+      margin: 0;
+      font-family: "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, serif;
+      font-size: clamp(36px, 9vw, 55px);
+      font-weight: 600;
+      line-height: 1.28;
+      letter-spacing: -.05em;
+    }
+    .subtitle { margin: 16px 0 0; color: #77786f; font-size: 15px; line-height: 1.85; }
+    .cover-art {
+      position: relative;
+      display: grid;
+      min-height: 145px;
+      margin: 27px 0 23px;
+      padding: 22px;
+      overflow: hidden;
+      align-items: end;
+      border: 1px solid #e8e4d9;
+      border-radius: 19px;
+      background:
+        radial-gradient(ellipse at 83% 116%, rgba(120,135,121,.34) 0 20%, transparent 21%),
+        radial-gradient(ellipse at 27% 130%, rgba(231,194,173,.65) 0 28%, transparent 29%),
+        linear-gradient(145deg, #f7f4eb, #e8eadf 57%, #eee4d8);
+    }
+    .cover-art::before, .cover-art::after {
+      content: "";
+      position: absolute;
+      width: 160px;
+      height: 160px;
+      right: -24px;
+      top: -89px;
+      border: 1px solid rgba(120,135,121,.3);
+      border-radius: 50%;
+    }
+    .cover-art::after { width: 110px; height: 110px; right: 12px; top: -57px; }
+    .cover-caption {
+      position: relative;
+      z-index: 1;
+      max-width: 280px;
+      margin: 0;
+      color: #626c60;
+      font-family: "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, serif;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      display: inline-flex;
+      min-height: 29px;
+      align-items: center;
+      padding: 5px 11px;
+      border: 1px solid #e2e4da;
+      border-radius: 999px;
+      color: #697567;
+      background: #f8f8f2;
+      font-size: 11px;
+      letter-spacing: .02em;
+    }
+    .primary, .secondary {
+      width: 100%;
+      min-height: 55px;
+      border-radius: 14px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform .16s ease, background .16s ease, box-shadow .16s ease;
+    }
+    .primary {
+      border: 0;
+      color: white;
+      background: var(--sage);
+      box-shadow: 0 10px 22px rgba(96,116,99,.20);
+      font-size: 16px;
+      font-weight: 650;
+      letter-spacing: .12em;
+    }
+    .primary:hover { background: var(--sage-deep); }
+    .primary:active, .secondary:active, .option:active { transform: scale(.985); }
+    .disclaimer { margin: 13px 0 0; color: #99978d; text-align: center; font-size: 11px; }
+    .quiz-top { margin: 36px 0 0; }
+    .quiz-meta { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; }
+    .progress-track { height: 4px; margin-top: 14px; overflow: hidden; border-radius: 9px; background: #eae8df; }
+    .progress-fill { width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #a9b39f, #718371); transition: width .25s ease; }
+    .question-area { margin: auto 0; padding: 37px 0; }
+    .question-kicker { margin: 0 0 13px; color: var(--sage-deep); font-size: 11px; letter-spacing: .16em; }
+    .question-title {
+      margin: 0;
+      font-family: "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, serif;
+      font-size: clamp(24px, 6vw, 31px);
+      font-weight: 600;
+      line-height: 1.55;
+      letter-spacing: -.025em;
+    }
+    .options { display: grid; gap: 10px; margin-top: 25px; }
+    .option {
+      display: flex;
+      width: 100%;
+      min-height: 60px;
+      align-items: center;
+      gap: 13px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      color: #51534c;
+      background: rgba(255,255,255,.8);
+      text-align: left;
+      font-size: 14px;
+      line-height: 1.6;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: border-color .16s ease, background .16s ease, transform .16s ease;
+    }
+    .option:hover, .option.selected { border-color: #9eae9d; background: #f3f6ef; }
+    .option-mark {
+      display: grid;
+      width: 27px;
+      height: 27px;
+      flex: 0 0 27px;
+      place-items: center;
+      border-radius: 50%;
+      color: #788276;
+      background: #efefe8;
+      font-family: Georgia, serif;
+      font-size: 12px;
+    }
+    .option.selected .option-mark { color: #fff; background: var(--sage); }
+    .quiz-bottom { min-height: 46px; }
+    .back-button { padding: 10px 0; border: 0; color: #7d8277; background: transparent; font-size: 13px; cursor: pointer; }
+    .back-button:disabled { opacity: .35; cursor: default; }
+    .result-screen { padding-top: 20px; }
+    .result-card {
+      position: relative;
+      margin: 23px 0 16px;
+      padding: clamp(22px, 6vw, 34px);
+      overflow: hidden;
+      border: 1px solid #e4e3d8;
+      background:
+        radial-gradient(circle at 100% 0, rgba(195,204,186,.30), transparent 38%),
+        linear-gradient(145deg, #fffefa, #f8f7f0);
+      box-shadow: 0 12px 34px rgba(67,69,58,.08);
+    }
+    .result-card::before {
+      content: "○";
+      position: absolute;
+      top: 5px;
+      right: 18px;
+      color: rgba(120,135,121,.22);
+      font-family: Georgia, serif;
+      font-size: 62px;
+      line-height: 1;
+    }
+    .result-label { margin: 0 0 10px; color: var(--sage-deep); font-size: 11px; letter-spacing: .16em; }
+    .result-name {
+      position: relative;
+      margin: 0;
+      font-family: "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, serif;
+      font-size: clamp(29px, 7vw, 38px);
+      font-weight: 600;
+      line-height: 1.35;
+      letter-spacing: -.04em;
+    }
+    .score-row { display: flex; align-items: baseline; gap: 8px; margin: 13px 0 17px; }
+    .score { color: var(--sage-deep); font-family: Georgia, serif; font-size: 48px; line-height: 1; }
+    .score-unit { color: var(--muted); font-size: 13px; }
+    .summary { margin: 0; color: #626b60; font-size: 14px; line-height: 1.8; }
+    .result-tags { margin-top: 17px; }
+    .result-detail { margin-top: 18px; }
+    .detail-title { margin: 0 0 6px; color: #71806f; font-size: 11px; letter-spacing: .13em; }
+    .detail-copy { margin: 0; color: #545950; font-size: 13px; line-height: 1.8; }
+    .bottom-line {
+      margin: 0 0 17px;
+      color: #777a70;
+      text-align: center;
+      font-family: "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, serif;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+    .result-actions { margin-top: auto; }
+    .secondary {
+      border: 1px solid #cbd3c7;
+      color: var(--sage-deep);
+      background: #f8f9f4;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: .08em;
+    }
+    .secondary:hover { background: #edf1e9; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+    @media (max-width: 420px) {
+      .page { padding: 0; }
+      .app {
+        min-height: 100svh;
+        border: 0;
+        border-radius: 0;
+        padding: max(24px, env(safe-area-inset-top)) 24px max(23px, env(safe-area-inset-bottom));
+      }
+      .home-content { padding: 34px 0 28px; }
+      .cover-art { min-height: 132px; margin: 23px 0 20px; }
+      .quiz-top { margin-top: 29px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="app">
+      <header class="masthead">
+        <div class="brand"><span class="brand-mark" aria-hidden="true">✳</span><span>她的主场 · 成长图鉴</span></div>
+        <span class="edition">把人生还给自己</span>
+      </header>
+
+      <section class="screen active" id="home-screen" aria-labelledby="main-title">
+        <div class="home-content">
+          <p class="eyebrow">一份关于生命力的自我观察</p>
+          <h1 id="main-title">你的“少女野心”<br>图鉴</h1>
+          <p class="subtitle">测测你的生命力类型与人生主场</p>
+          <div class="cover-art" aria-hidden="true">
+            <p class="cover-caption">不必成为谁的标准答案，<br>你可以亲手选定人生的方向。</p>
+          </div>
+          <div class="tags" aria-label="测试标签">
+            <span class="tag">女性成长</span>
+            <span class="tag">生命力测试</span>
+            <span class="tag">结果可截图</span>
+          </div>
+        </div>
+        <div>
+          <button class="primary" id="start-button" type="button">开始测试</button>
+          <p class="disclaimer">趣味自我探索，仅供娱乐参考</p>
+        </div>
+      </section>
+
+      <section class="screen" id="quiz-screen" aria-label="生命力测试题目">
+        <div class="quiz-top">
+          <div class="quiz-meta"><span>选最像此刻的你的那一项</span><span id="progress-label">1/25</span></div>
+          <div class="progress-track" role="progressbar" aria-label="答题进度" aria-valuemin="1" aria-valuemax="25" aria-valuenow="1">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+        <div class="question-area">
+          <p class="question-kicker" id="question-kicker">第 01 题</p>
+          <h2 class="question-title" id="question-text"></h2>
+          <div class="options" id="options" role="group" aria-label="选择你的回答"></div>
+        </div>
+        <div class="quiz-bottom">
+          <button class="back-button" id="back-button" type="button">← 返回上一题</button>
+        </div>
+      </section>
+
+      <section class="screen result-screen" id="result-screen" aria-label="生命力测试结果">
+        <div class="result-card">
+          <p class="result-label">你的生命力图鉴</p>
+          <h2 class="result-name" id="result-name"></h2>
+          <div class="score-row"><span class="score" id="result-score"></span><span class="score-unit">/ 100 · 生命力 / 野心指数</span></div>
+          <p class="summary" id="result-summary"></p>
+          <div class="tags result-tags" id="result-tags" aria-label="你的特质"></div>
+          <div class="result-detail">
+            <p class="detail-title">你的天赋力量</p>
+            <p class="detail-copy" id="result-strength"></p>
+          </div>
+          <div class="result-detail">
+            <p class="detail-title">可能的内在拉扯</p>
+            <p class="detail-copy" id="result-friction"></p>
+          </div>
+          <div class="result-detail">
+            <p class="detail-title">给自己的一个小建议</p>
+            <p class="detail-copy" id="result-advice"></p>
+          </div>
+        </div>
+        <p class="bottom-line">野心不是锋利，是把自己放回人生主位。</p>
+        <div class="result-actions">
+          <button class="secondary" id="restart-button" type="button">重新测试</button>
+        </div>
+      </section>
+      <p class="sr-only" id="live-region" aria-live="polite"></p>
+    </div>
+  </main>
+
+  <script>
+    // 结果文案编辑区：可在这里调整每种生命力原型的描述和成长建议。
+    const archetypes = [
+      { id: "captain", name: "破局掌舵型", summary: "你擅长在混乱中找出突破口，把“怎么办”变成“我先试试”。", strength: "行动果断、判断清晰，遇到变化时能快速抓住关键，让身边的人也找到方向。", friction: "习惯扛起所有责任，偶尔会把求助误解成能力不足。", advice: "挑一件不必由你负责的事交给别人，给自己留出一小时不做项目经理。", tags: ["行动派", "决策力", "自带方向感", "敢于破局"] },
+      { id: "deep", name: "慢燃深耕型", summary: "你不靠一时的热度定义自己，而是在长期投入里积攒真正的底气。", strength: "耐心、专注、能把复杂事情做扎实；你建立的能力和信任都经得起时间。", friction: "容易因为进度不够快而低估自己，默默努力却忘了让成果被看见。", advice: "把最近完成的一件事写成三行成果记录，发给值得信任的人，或留给未来的自己。", tags: ["长期主义", "稳步积累", "专业底气", "安静发光"] },
+      { id: "wild", name: "野生生命力型", summary: "你对世界保持好奇，生命力常常在尝试和体验里自然冒出来。", strength: "适应力强、点子鲜活，能从意外里发现新的可能，也愿意从头学起。", friction: "兴趣和灵感很多，容易同时打开太多窗口，让能量被切得很碎。", advice: "选一个最近最想体验的念头，给它一个两小时的小实验，先做再决定要不要继续。", tags: ["好奇心旺盛", "灵活生长", "体验派", "灵感捕手"] },
+      { id: "money", name: "清醒搞钱型", summary: "你愿意谈价值、谈回报，也在认真搭建能支撑自己的现实底盘。", strength: "目标感和资源意识在线，能把想法落到技能、收入和可执行的计划上。", friction: "有时会把自我价值和效率、收入绑得太紧，休息时也忍不住自我审查。", advice: "写下一个本月能验证的收入或职业小目标，同时安排一段不需要产出的休息时间。", tags: ["价值感清楚", "务实进阶", "独立底气", "目标导向"] },
+      { id: "creator", name: "灵感创造型", summary: "你会把感受变成表达，把别人习以为常的事看出新的角度。", strength: "审美敏锐、表达鲜活，擅长连接灵感与人，让抽象想法变得可感知。", friction: "太在意作品是否足够好，可能在打磨和比较里迟迟不愿发布。", advice: "把一个半成品发给一个安全的朋友，只问“你记住了什么”，不问它够不够完美。", tags: ["表达欲", "审美雷达", "点子很多", "创造驱动"] },
+      { id: "ease", name: "松弛掌控型", summary: "你在意结果，也懂得给生活留白，不把每一步都活成冲刺。", strength: "节奏感好、边界清楚，能分辨什么值得投入，也能让自己持续走下去。", friction: "有时会把“顺其自然”用成延迟决定，明明在意却迟迟不为自己争取。", advice: "给一件重要但不紧急的事定一个轻量截止日期，先完成一个可调整的版本。", tags: ["节奏稳定", "边界清晰", "不慌不忙", "持续在线"] },
+      { id: "rebel", name: "温柔反骨型", summary: "你可以温柔体谅，也会在关键时刻守住自己的判断与边界。", strength: "共情力和原则感并存，既能看见他人，也不轻易把人生方向交给外界决定。", friction: "为了不让人失望，可能先压下自己的真实想法，之后才发现心里已经很累。", advice: "今天练习一次温和但明确的拒绝，用“这次我不方便”代替过度解释。", tags: ["温柔有锋芒", "边界意识", "共情力", "不盲从"] },
+      { id: "transform", name: "蓄力蜕变型", summary: "你正在悄悄更新自己，旧的答案松动了，新的方向正在长出来。", strength: "反思力强、恢复力好，能从变化里提炼经验，为下一阶段积蓄真正需要的力量。", friction: "容易觉得必须先彻底准备好才配开始，于是把成长留在心里排练。", advice: "选一个想成为的自己的小特征，今天就用十分钟做一次对应的行动。", tags: ["复原力", "自我更新", "厚积薄发", "正在生长"] },
+      { id: "nomad", name: "自在游牧型", summary: "你不急着被单一路径定义，能在不同阶段里寻找适合自己的主场。", strength: "开放、独立、适应新环境的能力强，善于把多段经历组合成自己的路线。", friction: "选择太多时容易担心错过别的可能，也可能被旁人的“稳定标准”影响。", advice: "列出当前最想保留的两种自由，以及愿意承担的一项代价，让选择变得更具体。", tags: ["自主探索", "多元路径", "适应力强", "人生自定义"] }
+    ];
+
+    // 题目编辑区：每题四个选项；type 用来统计原型，energy 用于计算综合指数。
+    const questions = [
+      { text: "一个新机会突然出现，但没有现成路线图，你会？", options: [
+        ["先抓住最关键的一步，边走边调整", "captain", 5], ["先了解需要的能力，给自己一点准备时间", "deep", 3], ["听起来有意思，先体验一下再说", "wild", 4], ["看看它能带来什么实际成长或回报", "money", 4]
+      ]},
+      { text: "完成一件重要的事后，你最在意什么？", options: [
+        ["它是不是解决了真正的问题", "captain", 5], ["自己是不是比以前做得更扎实", "deep", 4], ["过程中有没有新发现和新体验", "wild", 4], ["这份成果有没有被看见和认可", "money", 4]
+      ]},
+      { text: "周末突然空出半天，你更想？", options: [
+        ["把一直拖着的小计划推进一点", "captain", 4], ["安静做一件能沉下心的事", "deep", 3], ["去没去过的地方走走看看", "wild", 5], ["休息好，按自己的节奏安排", "ease", 4]
+      ]},
+      { text: "面对不合理的安排，你通常会？", options: [
+        ["直接提出替代方案，推动事情变化", "captain", 5], ["先评估影响，再挑合适时机说清楚", "deep", 3], ["不硬碰，换一种更灵活的做法", "wild", 4], ["温和说明自己的边界和原因", "rebel", 4]
+      ]},
+      { text: "最近最能让你感到有劲的事是？", options: [
+        ["把一个难题拆开，终于找到了突破口", "captain", 5], ["发现长期练习的能力正在变熟练", "deep", 4], ["突然冒出一个想做的新点子", "creator", 5], ["做完该做的事，还能安心休息", "ease", 4]
+      ]},
+      { text: "你想学一项新技能时，通常怎么开始？", options: [
+        ["定个目标，马上找资源动手练", "captain", 5], ["安排稳定时间，一点点打基础", "deep", 4], ["先找有趣的入门方式试试看", "wild", 4], ["先看看它能不能用在工作或收入上", "money", 4]
+      ]},
+      { text: "听到别人说“女生不用那么有野心”，你会？", options: [
+        ["我知道自己要什么，不需要被批准", "captain", 5], ["不争辩，用持续行动回应", "deep", 4], ["觉得每个人的路都可以不一样", "nomad", 4], ["温和但明确地说，我有权定义自己的目标", "rebel", 5]
+      ]},
+      { text: "如果一条计划突然走不通，你更可能？", options: [
+        ["迅速换方案，把局面重新带起来", "captain", 5], ["复盘原因，再继续打磨原来的方向", "deep", 4], ["把变化当提示，看看有没有新路线", "wild", 5], ["先停一下，确认自己还想不想继续", "ease", 3]
+      ]},
+      { text: "你更喜欢别人怎么评价你的作品或成果？", options: [
+        ["“这件事被你做成了，真的有用。”", "captain", 4], ["“细节很扎实，能看出长期投入。”", "deep", 5], ["“这个角度很新，我之前没想到。”", "creator", 5], ["“这是你的表达，一眼就能认出来。”", "creator", 4]
+      ]},
+      { text: "聊到钱和职业发展，你通常？", options: [
+        ["会主动争取更匹配的机会和资源", "money", 5], ["相信专业能力积累起来会带来回报", "deep", 4], ["想找到既有收入也有自主空间的方式", "nomad", 4], ["愿意谈清楚价值，不把谈钱当成不好意思", "money", 5]
+      ]},
+      { text: "当身边的人都在走一条热门路线，你会？", options: [
+        ["评估是否适合我，不合适就另开一条", "captain", 5], ["看这条路的长期积累值不值得", "deep", 4], ["想试点不一样的方向，找到自己的组合", "nomad", 5], ["不急着跟上，先听听自己的真实意愿", "rebel", 4]
+      ]},
+      { text: "你和朋友一起做事时，最常自然承担的角色是？", options: [
+        ["定方向、分任务、推进到落地", "captain", 5], ["把细节和质量守好，让成果更稳", "deep", 4], ["提供新点子，让大家看到更多可能", "creator", 5], ["照顾节奏，提醒大家别把自己耗光", "ease", 4]
+      ]},
+      { text: "感觉自己陷入重复的一天时，你会？", options: [
+        ["找出最该改变的一处，马上做点什么", "captain", 4], ["重新建立一个能坚持的小习惯", "deep", 4], ["换个环境或体验，给生活新输入", "wild", 5], ["先休息，确认自己需要的是空间还是变化", "ease", 4]
+      ]},
+      { text: "对“成功”的想象，你觉得哪句话更像你？", options: [
+        ["我能做主，并推动事情朝想要的方向走", "captain", 5], ["我把喜欢的事情做成了长期本领", "deep", 4], ["我创造了有自己风格的东西", "creator", 5], ["我有选择的自由，也能承担选择的结果", "nomad", 5]
+      ]},
+      { text: "你做决定时，最不愿意牺牲的是？", options: [
+        ["对自己人生方向的主导权", "captain", 5], ["长期积累出来的专业与品质", "deep", 4], ["表达真实想法和创造的空间", "creator", 5], ["生活节奏与身心的余裕", "ease", 4]
+      ]},
+      { text: "遇到批评或不认可时，你更常？", options: [
+        ["分辨有用部分，然后继续推进", "captain", 4], ["回去打磨能力，让作品自己说话", "deep", 4], ["把情绪转成新的表达或尝试", "creator", 5], ["先照顾感受，不让评价定义我", "rebel", 4]
+      ]},
+      { text: "最近一次让你觉得“这很像我”的时刻是？", options: [
+        ["主动解决了一个大家都在回避的问题", "captain", 5], ["专注做好了一件不需要掌声的事", "deep", 4], ["因为好奇，开始了一个新尝试", "wild", 5], ["拒绝了不适合的事，心里反而踏实", "rebel", 4]
+      ]},
+      { text: "如果有一笔可以自由支配的小预算，你会？", options: [
+        ["投到能帮助我打开新局面的工具或课程", "money", 5], ["投资能长期精进的一项专业能力", "deep", 4], ["用来做一个创意项目或内容实验", "creator", 5], ["留一部分给体验，也给未来留余地", "nomad", 4]
+      ]},
+      { text: "当生活节奏变快、任务变多时，你会？", options: [
+        ["排优先级，先把最重要的事拿下", "captain", 5], ["守住固定节奏，不让质量被速度带跑", "deep", 4], ["看看哪些事可以换个更聪明的做法", "wild", 4], ["砍掉不必要的安排，留一点喘息空间", "ease", 5]
+      ]},
+      { text: "想到未来三年，你更希望自己？", options: [
+        ["站在能影响决策和结果的位置", "captain", 5], ["拥有更深、更稳的专业积累", "deep", 5], ["做出有个人风格、能被记住的作品", "creator", 5], ["拥有更多选择生活和工作的自由", "nomad", 5]
+      ]},
+      { text: "你最容易在哪种时刻忘记时间？", options: [
+        ["带着团队或项目从卡住走向完成", "captain", 5], ["钻研细节，把一项技能做得更好", "deep", 5], ["创作、写作、构思或做视觉表达", "creator", 5], ["在陌生城市或新环境里自在探索", "nomad", 5]
+      ]},
+      { text: "你发现自己答应了一件不想做的事，通常会？", options: [
+        ["尽早沟通调整，不让问题继续扩大", "captain", 4], ["认真完成，但下次更早说出边界", "deep", 3], ["重新谈条件，找一个彼此都舒服的方式", "rebel", 5], ["取消它，把时间还给真正重要的事", "ease", 4]
+      ]},
+      { text: "最近你最想给自己增加哪一种底气？", options: [
+        ["关键时刻拍板并带动局面的能力", "captain", 5], ["不怕时间考验的专业实力", "deep", 5], ["把灵感做成作品的表达能力", "creator", 5], ["不依赖单一路径也能生活的选择权", "nomad", 5]
+      ]},
+      { text: "如果某个目标暂时没有进展，你会怎样理解？", options: [
+        ["需要更主动地创造突破条件", "captain", 4], ["积累还在发生，只是暂时看不见", "deep", 4], ["也许该换个问题，探索其他入口", "wild", 4], ["不急着贴标签，先照顾好当下状态", "transform", 4]
+      ]},
+      { text: "做完这份测试，你最想带走哪句话？", options: [
+        ["我可以掌舵，不必等别人替我决定", "captain", 5], ["我的积累有自己的时间表", "deep", 4], ["好奇和创造也是很认真的人生道路", "creator", 5], ["我可以按自己的方式定义主场", "nomad", 5]
+      ]}
+    ];
+
+    const screens = {
+      home: document.getElementById("home-screen"),
+      quiz: document.getElementById("quiz-screen"),
+      result: document.getElementById("result-screen")
+    };
+    const letters = ["A", "B", "C", "D"];
+    let currentQuestion = 0;
+    let answers = Array(questions.length).fill(null);
+    let advancing = false;
+
+    function showScreen(name) {
+      Object.keys(screens).forEach(key => screens[key].classList.toggle("active", key === name));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderQuestion() {
+      const question = questions[currentQuestion];
+      const number = currentQuestion + 1;
+      document.getElementById("progress-label").textContent = `${number}/25`;
+      document.getElementById("question-kicker").textContent = `第 ${String(number).padStart(2, "0")} 题`;
+      document.getElementById("question-text").textContent = question.text;
+      document.querySelector(".progress-track").setAttribute("aria-valuenow", String(number));
+      document.getElementById("progress-fill").style.width = `${number / questions.length * 100}%`;
+      document.getElementById("back-button").disabled = currentQuestion === 0;
+      const list = document.getElementById("options");
+      list.replaceChildren();
+      question.options.forEach((option, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = `option${answers[currentQuestion] === index ? " selected" : ""}`;
+        button.setAttribute("aria-pressed", answers[currentQuestion] === index ? "true" : "false");
+        const marker = document.createElement("span");
+        marker.className = "option-mark";
+        marker.textContent = letters[index];
+        const copy = document.createElement("span");
+        copy.textContent = option[0];
+        button.append(marker, copy);
+        button.addEventListener("click", () => selectAnswer(index));
+        list.append(button);
+      });
+    }
+
+    function selectAnswer(index) {
+      if (advancing) return;
+      answers[currentQuestion] = index;
+      advancing = true;
+      renderQuestion();
+      document.getElementById("live-region").textContent = `已选择${letters[index]}`;
+      window.setTimeout(() => {
+        if (currentQuestion < questions.length - 1) {
+          currentQuestion += 1;
+          renderQuestion();
+        } else {
+          showResult();
+        }
+        advancing = false;
+      }, 220);
+    }
+
+    function showResult() {
+      const totals = Object.fromEntries(archetypes.map(item => [item.id, { count: 0, energy: 0 }]));
+      let totalEnergy = 0;
+      answers.forEach((answerIndex, questionIndex) => {
+        const [, id, energy] = questions[questionIndex].options[answerIndex];
+        totals[id].count += 1;
+        totals[id].energy += energy;
+        totalEnergy += energy;
+      });
+      const winner = archetypes.reduce((best, item) => {
+        const current = totals[item.id];
+        const leading = totals[best.id];
+        if (current.count > leading.count) return item;
+        if (current.count === leading.count && current.energy > leading.energy) return item;
+        return best;
+      }, archetypes[0]);
+      const average = totalEnergy / questions.length;
+      const score = Math.max(20, Math.min(100, Math.round(20 + average * 16)));
+      document.getElementById("result-name").textContent = winner.name;
+      document.getElementById("result-score").textContent = String(score);
+      document.getElementById("result-summary").textContent = winner.summary;
+      document.getElementById("result-strength").textContent = winner.strength;
+      document.getElementById("result-friction").textContent = winner.friction;
+      document.getElementById("result-advice").textContent = winner.advice;
+      const tags = document.getElementById("result-tags");
+      tags.replaceChildren();
+      winner.tags.forEach(label => {
+        const tag = document.createElement("span");
+        tag.className = "tag";
+        tag.textContent = label;
+        tags.append(tag);
+      });
+      showScreen("result");
+    }
+
+    document.getElementById("start-button").addEventListener("click", () => {
+      currentQuestion = 0;
+      answers = Array(questions.length).fill(null);
+      renderQuestion();
+      showScreen("quiz");
+    });
+    document.getElementById("back-button").addEventListener("click", () => {
+      if (currentQuestion > 0 && !advancing) {
+        currentQuestion -= 1;
+        renderQuestion();
+      }
+    });
+    document.getElementById("restart-button").addEventListener("click", () => {
+      currentQuestion = 0;
+      answers = Array(questions.length).fill(null);
+      renderQuestion();
+      showScreen("home");
+    });
+  </script>
+</body>
+</html>
